@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST Esports Team</title>
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --accent-color: #66fcf1; /* Ледяной синий неоновый акцент */
+            --text-color: #ffffff;
+            --text-muted: #85929E;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Шапка сайта */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 252, 241, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .team-name {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .team-name span {
+            color: var(--accent-color);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Главный баннер */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle, rgba(31,40,51,0.3) 0%, rgba(11,12,16,1) 100%);
+            padding: 0 20px;
+        }
+
+        .hero .main-logo {
+            width: 220px;
+            height: 220px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 25px rgba(102, 252, 241, 0.3));
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(102, 252, 241, 0.2)); }
+            100% { transform: scale(1.03); filter: drop-shadow(0 0 40px rgba(102, 252, 241, 0.5)); }
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px var(--accent-color);
+        }
+
+        /* Секции общие */
+        section {
+            padding: 100px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60%;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+
+        /* Блок Достижения */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .achieve-card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            text-align: center;
+        }
+
+        .achieve-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .achieve-icon {
+            font-size: 45px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .achieve-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Сетка Состава */
+        .roster-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .roster-section-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            margin-bottom: -30px;
+            font-weight: 700;
+            opacity: 0.8;
+        }
+
+        .grid-captain {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .grid-players {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-coach {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Карточка игрока */
+        .player-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            max-width: 320px;
+            width: 100%;
+        }
+
+        .player-card.captain-card {
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(102, 252, 241, 0.15);
+            max-width: 360px;
+        }
+
+        .player-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.2);
+        }
+
+        .player-img-container {
+            width: 100%;
+            height: 380px;
+            background-color: #151c24;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .player-card.captain-card .player-img-container {
+            height: 420px;
+        }
+
+        .player-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.5s ease;
+        }
+
+        .player-card:hover .player-img {
+            transform: scale(1.05);
+        }
+
+        .player-info {
+            padding: 25px 20px;
+            text-align: center;
+            background: linear-gradient(to top, #11161d, var(--card-bg));
+            position: relative;
+        }
+
+        .player-nick {
+            font-size: 26px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .player-card.captain-card .player-nick {
+            font-size: 32px;
+            color: var(--accent-color);
+        }
+
+        .player-role {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .captain-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* Футер */
+        footer {
+            background-color: #050608;
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #555;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Адаптивность для мобилок */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav { display: none; }
+            .hero h1 { font-size: 40px; }
+            section { padding: 60px 5%; }
+            .player-img-container, .player-card.captain-card .player-img-container { height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="logo-container">
+            <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M70 25 L45 12 L15 30 L15 50 L35 60 L60 45 L15 75 L45 90 L75 72 L75 52 L55 42 L30 54 L70 25 Z" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M42 28 L58 28 M50 28 L50 70 M44 70 L56 70" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="team-name">ST<span>Esports</span></div>
+        </div>
+        <nav>
+            <a href="#main">Главная</a>
+            <a href="#achievements">Достижения</a>
+            <a href="#roster">Состав</a>
+        </nav>
+    </header>
+
+    <!-- Главный баннер -->
+    <div class="hero" id="main">
+        <svg class="main-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70 25 L45 12 L15 30 L15 50 L35 60 L60 45 L15 75 L45 90 L75 72 L75 52 L55 42 L30 54 L70 25 Z" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M42 28 L58 28 M50 28 L50 70 M44 70 L56 70" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>ST TEAM</h1>
+        <p>Профессиональный киберспортивный состав по Counter-Strike. Ломаем тайминги, забираем клатчи, пишем историю.</p>
+        <a href="#roster" class="btn">Посмотреть команду</a>
+    </div>
+
+    <!-- Раздел Достижений -->
+    <section id="achievements">
+        <h2 class="section-title">Наши Достижения</h2>
+        <div class="achievements-grid">
+            <div class="achieve-card">
+                <div class="achieve-icon">🏆</div>
+                <h3>Турнир #1</h3>
+                <p>1-е место на открытых квалификациях</p>
+            </div>
+            <div class="achieve-card">
+                <div class="achieve-icon">🥇</div>
+                <h3>ЛАН Финалы</h3>
+                <p>Топ-2 коллективов региональной лиги</p>
+            </div>
+            <div class="achieve-card">
+                <div class="achieve-icon">⭐</div>
+                <h3>Win Streak</h3>
+                <p>15 побед подряд в официальных матчах</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел Состава -->
+    <section id="roster">
+        <h2 class="section-title">Состав команды</h2>
+        
+        <div class="roster-container">
+            
+            <!-- КАПИТАН (Вынесен наверх по центру) -->
+            <div class="roster-section-label" style="text-align: center;">Лидер состава</div>
+            <div class="grid-captain">
+                <div class="player-card captain-card">
+                    <div class="captain-badge">LEADER</div>
+                    <div class="player-img-container">
+                        <img src="pups.png" alt="Derit" class="player-img">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-nick">Derit</div>
+                        <div class="player-role">Captain</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИГРОКИ -->
+            <div class="roster-section-label">Основной ростер</div>
+            <div class="grid-players">
+                <!-- Игрок 1 -->
+                <div class="player-card">
+                    <div class="player-img-container">
+                        <img src="zelenskiy.png" alt="Darne" class="player-img">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-nick">Darne</div>
+                        <div class="player-role">Rifler</div>
+                    </div>
+                </div>
+
+                <!-- Игрок 2 -->
+                <div class="player-card">
+                    <div class="player-img-container">
+                        <img src="sasun.png" alt="lirmex11" class="player-img">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-nick">lirmex11</div>
+                        <div class="player-role">Sniper</div>
+                    </div>
+                </div>
+
+                <!-- Игрок 3 -->
+                <div class="player-card">
+                    <div class="player-img-container">
+                        <img src="litvin.png" alt="ponk" class="player-img">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-nick">ponk</div>
+                        <div class="player-role">Lurker</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ТРЕНЕР -->
+            <div class="roster-section-label" style="text-align: center;">Тренерский штаб</div>
+            <div class="grid-coach">
+                <div class="player-card">
+                    <div class="player-img-container">
+                        <img src="batya.png" alt="Vasylizavod1985" class="player-img">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-nick" style="font-size: 21px;">Vasylizavod1985</div>
+                        <div class="player-role">Тренер</div>
+                        <div class="player-nick">ДЦП ЛОХ</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <p>&copy; 2026 ST Esports. Все права защищены.</p>
+        <p style="font-size: 12px; color: #333;">Designed for Counter-Strike Competitive Team</p>
+    </footer>
+
+</body>
+</html>
